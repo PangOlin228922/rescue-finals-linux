@@ -590,10 +590,12 @@
   }
 
   function init() {
-    // 若以 file:// 開啟，返回大廳指向本機相對路徑
-    const backLobby = document.getElementById('btn-back-lobby');
-    if (backLobby && window.location.protocol === 'file:') {
-      backLobby.href = '../../搶救期末考大廳/index.html';
+    // 若以 file:// 或本機 localhost 開啟，所有返回大廳連結指向本機相對路徑
+    const isLocal = window.location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    if (isLocal) {
+      document.querySelectorAll('[data-lobby-link]').forEach(a => {
+        a.href = '../../搶救期末考大廳/index.html';
+      });
     }
 
     document.getElementById('btn-mode-campaign')?.addEventListener('click', () => {
