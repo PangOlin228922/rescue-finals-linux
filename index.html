@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>搶救期末考｜Linux 實務練習互動闖關平台</title>
+  <meta name="description" content="搶救 Linux 實務期末考！完整收錄 80% 必考 34 題題庫，涵蓋 CH04、CH05、CH07、CH09、CH10、CH12 六大章節互動闖關、模擬盲測，以及含講義頁碼對照與 AI 生成紅字標示的自由速查總表。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Consolas,monospace' font-size='28' font-weight='800' fill='%23ffffff'%3E%24_%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #d9dde5;
+      --border-strong: #9aa3b2;
+      --text: #0f172a;
+      --text-muted: #525d6f;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-border: #5eead4;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --blue-border: #93c5fd;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #86efac;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --warning-border: #fcd34d;
+      --danger: #dc2626;
+      --danger-dark: #991b1b;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --star-gold: #f59e0b;
+      --star-empty: #cbd5e1;
+      --term-bg: #0f172a;
+      --term-text: #e2e8f0;
+      --term-green: #4ade80;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 18px 16px 52px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    code, pre, .mono {
+      font-family: "Cascadia Code", "Fira Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== 頂部導覽列 ==================== */
+    .subject-nav-card {
+      padding: 11px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #f0fdfa 100%);
+      border-color: #cbd5e1;
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lobby-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+
+    .lobby-back-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .subject-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: 0.02em;
+    }
+
+    .subject-brand .sub-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .subject-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .subject-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .subject-tab:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .subject-tab.active {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      border-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
+    }
+
+    .subject-tab.ai-ch-tab {
+      border-color: #fecaca;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    .subject-tab.ai-ch-tab.active {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #991b1b;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
+    }
+
+    .subject-tab.mock-tab {
+      border-color: #c4b5fd;
+      color: #5b21b6;
+      background: #f5f3ff;
+    }
+
+    .subject-tab.mock-tab.active {
+      background: linear-gradient(135deg, #6d28d9, #4c1d95);
+      border-color: #5b21b6;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+    }
+
+    .tab-badge {
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      font-weight: 800;
+    }
+
+    .subject-tab.active .tab-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* ==================== 雲端帳號列與彈窗 ==================== */
+    .auth-nav-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .auth-status-chip {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+    }
+    .auth-status-chip.synced { background: var(--success-soft); border-color: var(--success-border); color: var(--success); }
+    .auth-status-chip.syncing { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning); }
+    .auth-status-chip.error { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+
+    .auth-action-btn, .auth-user-btn {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .auth-action-btn:hover, .auth-user-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ==================== 主題標題卡與子模式切換 ==================== */
+    .header-card {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .title-group p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .mode-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    /* ==================== 紅字 AI 生成警示條 ==================== */
+    .ai-warning-banner {
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+      color: var(--danger-dark);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .ai-warning-banner strong {
+      color: #dc2626;
+      font-weight: 900;
+    }
+
+    .ai-badge-red {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .lecture-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* ==================== 憤怒鳥風格選關地圖 ==================== */
+    .map-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .map-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .map-stats-bar strong { color: var(--text); }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .level-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .level-tile:hover:not(.locked) {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.16);
+    }
+
+    .level-tile.current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .level-tile.cleared {
+      border-color: var(--success-border);
+      background: var(--success-soft);
+    }
+
+    .level-tile.locked {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .level-tile.ai-tile:not(.locked) {
+      border-color: var(--danger-border);
+    }
+
+    .tile-qnum {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .tile-lv {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .level-tile.locked .tile-lv { color: #64748b; }
+
+    .tile-stars {
+      font-size: 16px;
+      letter-spacing: 2px;
+      color: var(--star-empty);
+    }
+
+    .tile-stars .lit { color: var(--star-gold); }
+
+    .tile-ai-dot {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #dc2626;
+      background: #fee2e2;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* ==================== 關卡實戰區 ==================== */
+    .play-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .play-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .play-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lv-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .q-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1.5px solid #cbd5e1;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .hint-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: #92400e;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hint-box.no-hint {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+
+    .terminal-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #1e293b;
+      background: var(--term-bg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .terminal-bar {
+      padding: 8px 14px;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .term-prompt {
+      color: var(--term-green);
+      font-weight: 800;
+      font-size: 14px;
+      padding-top: 2px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .term-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #f8fafc;
+      font-family: "Cascadia Code", "Fira Code", Consolas, ui-monospace, monospace;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .term-textarea::placeholder {
+      color: #64748b;
+    }
+
+    .play-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #115e59, #0f766e);
+      border-color: #115e59;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      border-color: #1d4ed8;
+      color: #ffffff;
+    }
+
+    .btn-blue:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1e40af, #1d4ed8);
+    }
+
+    .btn-danger-outline {
+      border-color: var(--danger-border);
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .feedback-box {
+      padding: 14px 16px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: #14532d;
+    }
+
+    .feedback-box.err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: #991b1b;
+    }
+
+    .feedback-box.reveal {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+
+    .ans-cmd-block {
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #4ade80;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-all;
+      border: 1px solid #334155;
+    }
+
+    .ans-cmd-block.is-ai {
+      background: #450a0a;
+      color: #fecaca;
+      border: 1.5px solid #ef4444;
+    }
+
+    .lecture-ref-line {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    .ai-red-text {
+      color: #dc2626 !important;
+      font-weight: 800;
+    }
+
+    /* ==================== 自由模式：34 題題庫與講義頁碼總表 ==================== */
+    .ref-toolbar {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ref-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .ref-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .filter-pill.ai-pill {
+      border-color: var(--danger-border);
+      color: #dc2626;
+      background: var(--danger-soft);
+    }
+
+    .filter-pill.ai-pill.active {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .ref-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .mask-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      user-select: none;
+    }
+
+    .ref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ref-item-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ref-item-card.ai-card {
+      border-color: #ef4444;
+      background: #fffafa;
+    }
+
+    .ref-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ref-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-num-badge {
+      padding: 2px 9px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .ch-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .ref-q-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .ref-cmd-wrap {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .ref-cmd-code {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: #0f172a;
+      color: #4ade80;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-all;
+      border: 1px solid #334155;
+      transition: filter 0.16s ease;
+    }
+
+    .ref-item-card.ai-card .ref-cmd-code {
+      background: #450a0a;
+      color: #fca5a5;
+      border: 1.5px solid #dc2626;
+    }
+
+    .ref-cmd-code.masked {
+      filter: blur(7px);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      padding: 0 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .ref-note-box {
+      font-size: 12.5px;
+      color: #475569;
+      background: var(--surface-subtle);
+      border-radius: 8px;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .ref-ai-alert {
+      font-size: 13px;
+      color: #dc2626;
+      font-weight: 800;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 8px;
+      padding: 9px 12px;
+      line-height: 1.6;
+    }
+
+    /* ==================== 彈窗樣式（共用 Auth） ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      appearance: none;
+      border: none;
+      background: var(--surface-subtle);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .auth-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .auth-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .form-field input {
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .auth-msg {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .auth-msg.info { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+    .auth-msg.success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+    .auth-msg.error { background: var(--danger-soft); color: var(--danger); border: 1px solid var(--danger-border); }
+
+    .acct-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+
+    .acct-stat-title { font-weight: 800; color: #0f172a; }
+    .acct-stat-vals { display: inline-flex; gap: 8px; color: var(--text-muted); }
+
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 40px; }
+      .play-card { padding: 14px; }
+      .ref-cmd-wrap { flex-direction: column; }
+      .copy-btn { padding: 8px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- ==================== 頂部導覽列 ==================== -->
+    <nav class="card subject-nav-card" aria-label="Linux 實務章節導覽">
+      <div class="nav-top-row">
+        <div class="brand-left">
+          <a id="btn-back-lobby" href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+          <div class="subject-brand">
+            <span>搶救期末考</span>
+            <span class="sub-tag">Linux 實務（34 題必考題庫）</span>
+          </div>
+        </div>
+        <div id="auth-nav-area" class="auth-nav-area"></div>
+      </div>
+
+      <div id="chapter-tabs" class="subject-tabs" role="tablist"></div>
+    </nav>
+
+    <!-- ==================== 主題標題卡與子模式切換 ==================== -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div class="title-group">
+          <h1 id="header-title">CH04 檔案系統與權限</h1>
+          <p id="header-desc">練習目錄空間查詢 du、數字法與文字法 chmod，以及目錄遞迴權限設定。</p>
+        </div>
+
+        <div id="mode-switcher" class="mode-switcher" role="tablist" aria-label="學習模式切換">
+          <button type="button" id="btn-mode-campaign" class="mode-btn active">闖關模式</button>
+          <button type="button" id="btn-mode-reference" class="mode-btn">自由模式（題庫＋頁碼）</button>
+        </div>
+      </div>
+
+      <div id="chapter-ai-banner" class="ai-warning-banner hidden">
+        <strong>注意（無講義警告）：</strong>本章節尚未提供講義 PDF，所有指令與解答皆由 <strong>AI 生成</strong>，介面均以紅字標示。因老師規定指令必須與講義一模一樣，請務必自行核對老師課堂講義！
+      </div>
+    </header>
+
+    <!-- ==================== 區塊 1：闖關選關地圖（憤怒鳥風格） ==================== -->
+    <section id="view-map" class="card map-card">
+      <div class="map-stats-bar">
+        <span id="map-chapter-progress">已解鎖第 1 關｜通關 0 / 5 題</span>
+        <span id="map-chapter-stars">本章星數：★ 0</span>
+      </div>
+      <div id="level-grid" class="level-grid"></div>
+    </section>
+
+    <!-- ==================== 區塊 2：關卡實戰／模擬訓練作答區 ==================== -->
+    <section id="view-play" class="card play-card hidden">
+      <div class="play-topbar">
+        <div class="play-meta">
+          <button type="button" id="btn-back-map" class="btn">← 返回選關地圖</button>
+          <span id="play-lv-pill" class="lv-pill">Lv.1 / 5</span>
+          <span id="play-qnum-pill" class="ch-badge">題庫第 1 題</span>
+          <span id="play-ai-tag" class="ai-badge-red hidden">AI 生成指令（講義未收錄）</span>
+        </div>
+        <div id="play-streak-info" style="font-size:13px;font-weight:800;color:#475569;"></div>
+      </div>
+
+      <div id="play-ai-warning" class="ai-warning-banner hidden"></div>
+
+      <div id="play-question" class="q-box"></div>
+
+      <div id="play-hint" class="hint-box"></div>
+
+      <div class="terminal-wrap">
+        <div class="terminal-bar">
+          <span>Linux 指令作答終端機（多步驟題目可換行輸入，按 Ctrl + Enter 快速提交）</span>
+          <span id="term-multiline-tag" class="mono">single / multi-line</span>
+        </div>
+        <div class="terminal-input-row">
+          <span class="term-prompt mono">student@linux:~$</span>
+          <textarea id="cmd-input" class="term-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="輸入指令..."></textarea>
+        </div>
+      </div>
+
+      <div class="play-actions">
+        <div class="btn-group">
+          <button type="button" id="btn-submit-cmd" class="btn btn-primary">提交指令</button>
+          <button type="button" id="btn-clear-cmd" class="btn">清空</button>
+          <button type="button" id="btn-reveal-cmd" class="btn btn-danger-outline">看講義答案</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btn-next-level" class="btn btn-blue hidden">下一關 →</button>
+        </div>
+      </div>
+
+      <div id="play-feedback" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- ==================== 區塊 3：自由模式（全部 34 題庫＋標準指令＋講義頁碼總表） ==================== -->
+    <section id="view-reference" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="card ref-toolbar">
+        <div class="ref-summary-strip">
+          <span>期末考 80% 必考題庫總覽：共 <strong>34 題</strong>（講義核對確認 <strong style="color:#0f766e;">23 題</strong>｜<strong class="ai-red-text">AI 生成紅字標示 11 題</strong>）</span>
+          <span class="ai-red-text" style="font-size:12.5px;">凡紅框與紅字標示者，皆代表講義找不到對應指令（或未提供該章講義）</span>
+        </div>
+
+        <div id="ref-filter-row" class="ref-filter-row"></div>
+
+        <div class="ref-search-row">
+          <input id="ref-search-input" type="search" class="search-input" placeholder="搜尋題目關鍵字、指令（例如 chmod、scp、crontab）或頁碼..." />
+          <label class="mask-toggle-label">
+            <input type="checkbox" id="chk-mask-cmds" />
+            <span>遮蔽指令（點擊單題可掀開背誦）</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="ref-list" class="ref-list"></div>
+    </section>
+  </div>
+
+  <!-- ==================== 登入 / 註冊彈窗 ==================== -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="auth-modal-title">搶救期末考｜全科共用雲端帳號</h2>
+        <button type="button" id="btn-auth-close" class="modal-close" aria-label="關閉">×</button>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="auth-tab-login" class="auth-tab active">登入帳號</button>
+        <button type="button" id="auth-tab-signup" class="auth-tab">註冊新帳號</button>
+      </div>
+
+      <p id="auth-sub-note" style="margin:0;font-size:12.5px;color:#525d6f;"></p>
+
+      <form id="auth-form" style="display:flex;flex-direction:column;gap:11px;">
+        <div id="auth-name-field" class="form-field hidden">
+          <label for="auth-name-input">暱稱（選填）</label>
+          <input id="auth-name-input" type="text" maxlength="40" placeholder="例如：資工小王" />
+        </div>
+        <div class="form-field">
+          <label for="auth-email-input">電子信箱</label>
+          <input id="auth-email-input" type="email" required autocomplete="email" placeholder="you@example.com" />
+        </div>
+        <div class="form-field">
+          <label for="auth-pass-input">密碼（至少 6 碼）</label>
+          <input id="auth-pass-input" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+        <div id="auth-form-msg" class="auth-msg hidden"></div>
+        <div id="auth-resend-wrap" class="hidden">
+          <button type="button" id="btn-auth-resend" class="btn" style="width:100%;">重寄驗證信</button>
+        </div>
+        <button type="submit" id="btn-auth-submit" class="btn btn-primary" style="width:100%;">登入並載入雲端紀錄</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 帳號與進度總覽彈窗 ==================== -->
+  <div id="account-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="acct-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="acct-modal-title">雲端帳號與 Linux 進度總覽</h2>
+        <button type="button" id="btn-acct-close" class="modal-close" aria-label="關閉">×</button>
+      </div>
+
+      <div style="font-size:13px;color:#475569;">
+        <div>信箱：<strong id="acct-email" style="color:#0f172a;"></strong></div>
+        <div>最近同步：<span id="acct-sync-time">尚未同步</span></div>
+      </div>
+
+      <div class="form-field">
+        <label for="acct-display-name">顯示暱稱</label>
+        <div style="display:flex;gap:8px;">
+          <input id="acct-display-name" type="text" maxlength="40" style="flex:1;" placeholder="輸入暱稱" />
+          <button type="button" id="btn-acct-save-name" class="btn">儲存</button>
+        </div>
+      </div>
+
+      <div id="acct-progress-summary" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <div id="acct-panel-msg" class="auth-msg hidden"></div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="btn-acct-sync-now" class="btn btn-primary">立即同步雲端</button>
+        <button type="button" id="btn-acct-signout" class="btn btn-danger-outline">登出</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="linux_data.js"></script>
+  <script src="auth.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>
