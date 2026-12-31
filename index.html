@@ -1076,7 +1076,7 @@
     <nav class="card subject-nav-card" aria-label="Linux 實務章節導覽">
       <div class="nav-top-row">
         <div class="brand-left">
-          <a id="btn-back-lobby" href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+          <a id="btn-back-lobby" data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
           <div class="subject-brand">
             <span>搶救期末考</span>
             <span class="sub-tag">Linux 實務（34 題必考題庫）</span>
@@ -1111,7 +1111,10 @@
     <section id="view-map" class="card map-card">
       <div class="map-stats-bar">
         <span id="map-chapter-progress">已解鎖第 1 關｜通關 0 / 5 題</span>
-        <span id="map-chapter-stars">本章星數：★ 0</span>
+        <div style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="map-chapter-stars">本章星數：★ 0</span>
+          <a data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+        </div>
       </div>
       <div id="level-grid" class="level-grid"></div>
     </section>
@@ -1164,7 +1167,10 @@
       <div class="card ref-toolbar">
         <div class="ref-summary-strip">
           <span>期末考 80% 必考題庫總覽：共 <strong>34 題</strong>（講義核對確認 <strong style="color:#0f766e;">23 題</strong>｜<strong class="ai-red-text">AI 生成紅字標示 11 題</strong>）</span>
-          <span class="ai-red-text" style="font-size:12.5px;">凡紅框與紅字標示者，皆代表講義找不到對應指令（或未提供該章講義）</span>
+          <div style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="ai-red-text" style="font-size:12.5px;">凡紅框與紅字標示者，皆代表講義找不到對應指令（或未提供該章講義）</span>
+            <a data-lobby-link href="https://pangolin228922.github.io/rescue-finals-hub/" class="lobby-back-btn">← 返回大廳</a>
+          </div>
         </div>
 
         <div id="ref-filter-row" class="ref-filter-row"></div>
