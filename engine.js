@@ -134,8 +134,8 @@
     if (btnRef) btnRef.classList.toggle('active', subMode === 'reference');
 
     if (subMode === 'reference') {
-      if (titleEl) titleEl.textContent = '自由模式｜期末考 34 題必考題庫與講義頁碼對照總表';
-      if (descEl) descEl.textContent = '完整列出所有題庫、講義原版指令與頁碼來源；講義找不到的指令一律以紅字標示「AI 生成」。';
+      if (titleEl) titleEl.textContent = '自由模式｜期末考 34 題必考題庫、指令逐段拆解與講義頁碼總表';
+      if (descEl) descEl.textContent = '完整列出所有題庫、講義原版指令、每個指令與參數符號拆解說明與頁碼來源；講義找不到者一律紅字標示「AI 生成」。';
       if (aiBanner) aiBanner.classList.add('hidden');
       return;
     }
@@ -504,11 +504,13 @@
     if (!listEl) return;
 
     const kw = refSearch.trim().toLowerCase();
+    const breakdownMap = window.LinuxBreakdown || {};
     const filtered = window.LinuxData.QUESTIONS.filter(q => {
       if (refFilter === 'ai' && q.fromLecture) return false;
       if (refFilter !== 'all' && refFilter !== 'ai' && q.ch !== refFilter) return false;
       if (kw) {
-        const hay = `${q.id} ${q.ch} ${q.question} ${q.cmd} ${q.pageRef} ${q.lectureQuote}`.toLowerCase();
+        const bkText = (breakdownMap[q.id] || []).map(b => `${b.token} ${b.desc}`).join(' ');
+        const hay = `${q.id} ${q.ch} ${q.question} ${q.cmd} ${q.pageRef} ${q.lectureQuote} ${bkText}`.toLowerCase();
         if (!hay.includes(kw)) return false;
       }
       return true;
@@ -534,6 +536,31 @@
         ? `<div class="ref-note-box"><strong>講義出處說明：</strong>${escHtml(q.lectureQuote)}${altLine}</div>`
         : `<div class="ref-ai-alert">${escHtml(q.aiNote)}${altLine}</div>`;
 
+      const bkItems = Array.isArray(breakdownMap[q.id]) ? breakdownMap[q.id] : [];
+      let breakdownHtml = '';
+      if (bkItems.length > 0) {
+        if (isMasked) {
+          breakdownHtml = `<div class="bk-masked-hint" data-unmask-id="${q.id}">🔒 背誦遮蔽中：點擊上方指令或此處即可同時掀開指令與逐段語法拆解</div>`;
+        } else {
+          breakdownHtml = `
+            <div class="cmd-breakdown-box">
+              <div class="cmd-breakdown-title">🔍 指令逐段拆解說明</div>
+              <div class="cmd-breakdown-list">
+                ${bkItems.map(item => {
+                  const isWhy = item.token.startsWith('為何') || item.token.startsWith('不加');
+                  return `
+                    <div class="cmd-breakdown-row">
+                      <span class="bk-token mono${isWhy ? ' is-why' : ''}">${escHtml(item.token)}</span>
+                      <span class="bk-desc">${escHtml(item.desc)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
       return `
         <article class="ref-item-card${q.fromLecture ? '' : ' ai-card'}">
           <div class="ref-item-head">
@@ -551,6 +578,7 @@
             <button type="button" class="copy-btn" data-copy-id="${q.id}">複製指令</button>
           </div>
 
+          ${breakdownHtml}
           ${detailBlock}
         </article>
       `;

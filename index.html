@@ -925,6 +925,89 @@
       line-height: 1.6;
     }
 
+    .cmd-breakdown-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 9px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ref-item-card.ai-card .cmd-breakdown-box {
+      background: #fff7ed;
+      border-color: #fed7aa;
+    }
+
+    .cmd-breakdown-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0f766e;
+      letter-spacing: 0.02em;
+    }
+
+    .ref-item-card.ai-card .cmd-breakdown-title {
+      color: #c2410c;
+    }
+
+    .cmd-breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cmd-breakdown-row {
+      display: grid;
+      grid-template-columns: minmax(96px, auto) 1fr;
+      align-items: start;
+      gap: 8px 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .bk-token {
+      display: inline-block;
+      justify-self: start;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #5eead4;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .bk-token.is-why {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .bk-desc {
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .bk-masked-hint {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 700;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .bk-masked-hint:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .ref-ai-alert {
       font-size: 13px;
       color: #dc2626;
@@ -1067,6 +1150,7 @@
       .play-card { padding: 14px; }
       .ref-cmd-wrap { flex-direction: column; }
       .copy-btn { padding: 8px 12px; }
+      .cmd-breakdown-row { grid-template-columns: 1fr; gap: 3px; }
     }
   </style>
 </head>
@@ -1098,7 +1182,7 @@
 
         <div id="mode-switcher" class="mode-switcher" role="tablist" aria-label="學習模式切換">
           <button type="button" id="btn-mode-campaign" class="mode-btn active">闖關模式</button>
-          <button type="button" id="btn-mode-reference" class="mode-btn">自由模式（題庫＋頁碼）</button>
+          <button type="button" id="btn-mode-reference" class="mode-btn">自由模式（題庫＋拆解＋頁碼）</button>
         </div>
       </div>
 
@@ -1257,8 +1341,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="linux_data.js"></script>
-  <script src="auth.js"></script>
-  <script src="engine.js"></script>
+  <script src="linux_data.js?v=20270102a"></script>
+  <script src="linux_breakdown.js?v=20270102a"></script>
+  <script src="auth.js?v=20270102a"></script>
+  <script src="engine.js?v=20270102a"></script>
 </body>
 </html>
